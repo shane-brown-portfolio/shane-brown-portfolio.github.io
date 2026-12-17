@@ -1,0 +1,109 @@
+:root {
+  --ink: #16222e;
+  --soft: #55626e;
+  --line: #d5dce2;
+  --court: #1f5486;
+  --ball: #ffc457;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: #fff;
+  color: var(--ink);
+  font: 1.0625rem/1.6 "Helvetica Neue", Helvetica, Arial, sans-serif;
+  overflow-wrap: break-word;
+}
+
+.wrap {
+  max-width: 72.5rem;
+  margin-inline: auto;
+  padding-inline: max(1.25rem, env(safe-area-inset-left)) max(1.25rem, env(safe-area-inset-right));
+}
+
+a {
+  color: var(--court);
+  text-underline-offset: .2em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--court);
+  outline-offset: 3px;
+}
+
+h1, h2, h3, h4 {
+  line-height: 1.1;
+  letter-spacing: -.02em;
+  margin: 0 0 .6rem;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(2.25rem, 7vw, 5rem);
+  font-weight: 800;
+  max-width: 16ch;
+  letter-spacing: -.035em;
+}
+
+h2 {
+  font-size: clamp(1.9rem, 4vw, 2.75rem);
+  font-weight: 800;
+}
+
+h3 {
+  font-size: 1.25rem;
+}
+
+h4 {
+  font-size: 1.05rem;
+}
+
+p {
+  max-width: 62ch;
+  margin: 0 0 1rem;
+  text-wrap: pretty;
+}
+
+img, video {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.skip {
+  position: absolute;
+  left: .75rem;
+  top: -4rem;
+  z-index: 20;
+  background: var(--ink);
+  color: #fff;
+  padding: .75rem 1rem;
+  border-radius: 6px;
+}
+
+.skip:focus {
+  top: max(.75rem, env(safe-area-inset-top));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+main:focus {
+  outline: none;
+}

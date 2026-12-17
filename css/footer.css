@@ -1,0 +1,98 @@
+.court {
+  background: var(--court);
+  color: #fff;
+  padding-block: clamp(3rem, 7vw, 5rem);
+}
+
+.court a {
+  color: #fff;
+}
+
+.court h2 {
+  color: var(--ball);
+}
+
+footer.court {
+  background: var(--ink);
+  padding-bottom: calc(clamp(3rem, 7vw, 5rem) + env(safe-area-inset-bottom));
+}
+
+.court :focus-visible {
+  outline-color: var(--ball);
+}
+
+.social {
+  display: flex;
+  gap: 1rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.social a {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border: 1px solid rgb(255 255 255 / .3);
+  border-radius: 50%;
+}
+
+.social a:hover,
+.social a:focus-visible {
+  background: var(--ball);
+  border-color: var(--ball);
+  color: var(--ink);
+}
+
+.social svg {
+  width: 1.5rem;
+  height: 1.5rem;
+  fill: currentColor;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 2rem;
+}
+
+.columns ul:not(.social) {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.columns ul:not(.social) a {
+  display: inline-block;
+  padding-block: .4rem;
+  text-decoration: none;
+}
+
+.columns ul:not(.social) a:hover,
+.columns ul:not(.social) a:focus-visible {
+  text-decoration: underline;
+}
+
+.columns nav {
+  display: block;
+}
+
+.columns h3 {
+  font-size: 1.05rem;
+}
+
+.bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: .5rem 1.5rem;
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgb(255 255 255 / .2);
+}
+
+.bottom p {
+  margin: 0;
+}
