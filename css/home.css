@@ -1,3 +1,140 @@
-.placeholder {
-  padding-block: 4rem;
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 3rem;
+  align-items: center;
+  padding-block: clamp(3rem, 8vw, 6rem);
+  padding-top: clamp(2rem, 6vw, 4.5rem);
+}
+
+.hero h1 {
+  font-size: clamp(2.6rem, 8vw, 6rem);
+  max-width: none;
+}
+
+.hero .facts {
+  font-size: 1.05rem;
+}
+
+.hero .facts div {
+  grid-template-columns: 7.5rem 1fr;
+  padding-block: .85rem;
+}
+
+.hero p {
+  font-size: 1.15rem;
+  color: var(--soft);
+  margin-top: 1.5rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .75rem 1.5rem;
+}
+
+.actions a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.button {
+  background: var(--ink);
+  color: #fff;
+  padding: .7rem 1.4rem;
+  border-radius: 99px;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.button:hover {
+  background: var(--court);
+}
+
+.facts {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.facts div {
+  display: grid;
+  grid-template-columns: 6rem 1fr;
+  gap: 1rem;
+  padding-block: .6rem;
+  border-top: 1px solid var(--line);
+}
+
+.facts dt {
+  color: var(--soft);
+}
+
+.facts dd {
+  margin: 0;
+}
+
+.featured {
+  padding-bottom: clamp(3rem, 6vw, 5rem);
+}
+
+.between {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1rem;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.between h2 {
+  margin: 0;
+}
+
+.school {
+  position: relative;
+}
+
+.school dd {
+  padding-right: 5.5rem;
+}
+
+.logo {
+  position: absolute;
+  top: .85rem;
+  right: 0;
+  width: 4.5rem;
+  height: auto;
+}
+
+.facts a, .between a {
+  display: inline-block;
+  padding-block: .65rem;
+  margin-block: -.65rem;
+}
+
+@media (max-width: 52rem) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 34rem) {
+  .facts div, .hero .facts div {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .school dt {
+    min-height: 2.5rem;
+  }
+
+  .school dd {
+    padding-right: 0;
+  }
+
+  .logo {
+    top: .85rem;
+    width: 11.25rem;
+  }
 }

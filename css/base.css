@@ -25,7 +25,7 @@ body {
 }
 
 .wrap {
-  max-width: 72.5rem;
+  max-width: 80rem;
   margin-inline: auto;
   padding-inline: max(1.25rem, env(safe-area-inset-left)) max(1.25rem, env(safe-area-inset-right));
 }
@@ -106,4 +106,8 @@ img, video {
 
 main:focus {
   outline: none;
+}
+
+main > .wrap:last-child, main > section.wrap:last-child {
+  padding-bottom: clamp(3rem, 7vw, 5rem);
 }

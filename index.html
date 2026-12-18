@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/navbar.css">
   <link rel="stylesheet" href="css/footer.css">
+  <link rel="stylesheet" href="css/tiles.css">
   <link rel="stylesheet" href="css/home.css">
 </head>
 <body>
@@ -23,10 +24,60 @@
   </div>
 </header>
 <main id="main" tabindex="-1">
-<div class="wrap placeholder">
-  <h1>Home Page</h1>
-  <p>Portfolio coming soon.</p>
+<div class="wrap hero">
+    <div>
+      <h1>Hi, I'm Shane.</h1>
+      <p>I am a software developer and a recent Portland State University graduate. My experience includes internships in software testing and data engineering, team leadership, and the apps, games and tools I build on my own.</p>
+      <p class="actions"><a class="button" href="projects/">See my projects</a> <a href="https://www.linkedin.com/in/shane-brown-">Message me on LinkedIn</a></p>
+    </div>
+    <dl class="facts">
+      <div class="school">
+        <dt>Studied<picture><source media="(max-width: 34rem)" srcset="img/logos/psu-horizontal.png"><img class="logo" src="img/logos/psu-vertical.png" width="210" height="250" alt="Portland State University"></picture></dt>
+        <dd>Bachelor of Science in Computer Science<br>Minor in Mathematics<br>University Honors College</dd>
+      </div>
+      <div>
+        <dt>Graduated</dt>
+        <dd>December 2026</dd>
+      </div>
+      <div>
+        <dt>Lately</dt>
+        <dd>Software testing (SDET) internship at Trimble<br>Honors thesis on leading a CS Capstone Team</dd>
+      </div>
+      <div>
+        <dt>Based in</dt>
+        <dd>Portland, Oregon</dd>
+      </div>
+      <div>
+        <dt>Off the clock</dt>
+        <dd>Tennis, running, photography, game design and math</dd>
+      </div>
+    </dl>
 </div>
+
+<section class="wrap featured">
+  <div class="between"><h2>Recent work</h2><a href="projects/">All projects</a></div>
+  <div class="grid">
+    <a class="tile " href="projects/club-homeschool/">
+      <img src="img/thumbnails/club-homeschool.jpg" width="1200" height="750" alt="" loading="lazy">
+      <h3>CLUB Homeschool</h3>
+      <p>A mobile app for a homeschooling nonprofit: find events, sign up your family, pay and chat.</p>
+      <p class="stack">React Native, Expo, TypeScript, Node.js, Express, Discourse, Ruby</p>
+    </a>
+    <a class="tile " href="projects/lock-out/">
+      <img src="img/thumbnails/lock-out.jpg" width="1200" height="750" alt="" loading="lazy">
+      <h3>Lock Out</h3>
+      <p>A playable browser remake of a 2001 area-capture arcade game.</p>
+      <p class="stack">HTML, CSS, JavaScript, Canvas</p>
+    </a>
+    <a class="tile " href="projects/run-assistant/">
+      <img src="img/thumbnails/run-assistant.jpg" width="1200" height="750" alt="" loading="lazy">
+      <h3>Run Assistant</h3>
+      <p>An AI agent that plans running routes using the Google Maps API and checks weather information.</p>
+      <p class="stack">Python, FastMCP, LangGraph, Chainlit, Docker</p>
+    </a>
+  </div>
+</section>
+
 </main>
 <footer class="court" id="contact">
   <div class="wrap">
