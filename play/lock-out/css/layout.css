@@ -1,10 +1,20 @@
 body {
-    background: #141c26;
+    /* Windows 98 desktop built from layers so it fits any screen size */
+    background:
+        url('../reference/win98/taskbar-left.png') left bottom no-repeat,
+        url('../reference/win98/taskbar-right.png') right bottom no-repeat,
+        url('../reference/win98/taskbar-middle.png') left bottom repeat-x,
+        url('../reference/win98/version.png') right bottom 31px no-repeat,
+        url('../reference/win98/icons.png') left top no-repeat,
+        #008776;
+    background-attachment: fixed;
     margin: 0;
     display: flex;
     justify-content: center;
     align-items: center;
     height: 100vh;
+    padding-bottom: 31px; /* room for the taskbar */
+    box-sizing: border-box;
     font-family: Tahoma, Arial, sans-serif;
     color: black;
     user-select: none;
@@ -30,6 +40,7 @@ body {
 }
 
 canvas {
+    touch-action: none;
     background: black;
     border: 3px solid #777;
     display: block;
@@ -98,4 +109,59 @@ canvas {
 
 .button:active {
     border-style: inset;
+}
+
+@media (max-width: 760px) {
+    body {
+        height: 100dvh;
+        touch-action: manipulation;
+    }
+
+    #window {
+        width: calc(100vw - 20px);
+        box-sizing: border-box;
+    }
+
+    canvas {
+        width: 100%;
+        height: auto;
+        box-sizing: border-box;
+    }
+
+    #bottomBar {
+        grid-template-columns: repeat(6, 1fr);
+    }
+
+    .panel {
+        grid-column: span 2;
+        min-width: 0;
+        padding: 6px 4px;
+        font-size: 12px;
+    }
+
+    .button {
+        grid-column: span 3;
+        padding: 10px 12px;
+    }
+}
+
+/* Touch phones held upright: turn the board sideways so it is tall and uses the full width. */
+@media (max-width: 760px) and (orientation: portrait) and (pointer: coarse) {
+    #board {
+        container-type: size;
+        position: relative;
+        aspect-ratio: 21 / 36;
+        width: min(100%, calc((100dvh - 270px) * 21 / 36));
+        margin: 0 auto;
+    }
+
+    #board canvas {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 100cqh;
+        height: 100cqw;
+        margin: 0;
+        transform: translate(-50%, -50%) rotate(90deg);
+    }
 }

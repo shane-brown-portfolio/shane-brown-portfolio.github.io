@@ -22,6 +22,9 @@ const BORDER = 2;
 const PLAYER_SPEED = 2.5;
 const WIN_PERCENT = 0.75;
 
+// True when the board is drawn turned 90 degrees clockwise (see layout.css)
+const boardTurned = matchMedia("(max-width: 760px) and (orientation: portrait) and (pointer: coarse)");
+
 let grid = [];
 
 let gameState = {

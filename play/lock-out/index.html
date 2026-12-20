@@ -3,6 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Lock Out</title>
 
     <link rel="stylesheet" href="css/layout.css">
@@ -73,7 +74,9 @@
             </button>
         </div>
 
-        <canvas id="game"></canvas>
+        <div id="board">
+            <canvas id="game"></canvas>
+        </div>
 
         <div id="bottomBar">
             <div class="panel">Score: <span id="scoreDisplay">0</span></div>
@@ -126,7 +129,7 @@
                 <p>A classic area-capture game inspired by JezzBall.</p>
                 <p><strong>How to Play:</strong></p>
                 <ul style="text-align: left; margin-left: 20px;">
-                    <li>Use arrow keys to move your blue marble</li>
+                    <li>Use arrow keys, or swipe on a touch screen, to move your blue marble</li>
                     <li>Capture 75% of the area to advance</li>
                     <li>Avoid red marbles and the silver border marble</li>
                     <li>Don't let enemies hit your trail!</li>
@@ -146,6 +149,7 @@
     <script src="js/entities.js"></script>
     <script src="js/menu.js"></script>
     <script src="js/game.js"></script>
+    <script src="js/touch.js"></script>
 
 </body>
 

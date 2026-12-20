@@ -31,7 +31,7 @@
 iframe {
   display: block;
   width: 100%;
-  height: 40rem;
+  height: 44rem;
   border: 0;
   border-radius: 8px;
   background: #000;
@@ -42,9 +42,13 @@ iframe {
   display: none;
 }
 
+.phone-only .button {
+  margin-top: .25rem;
+}
+
 .phone-only img {
   border-radius: 8px;
-  margin-top: 1.25rem;
+  margin-top: 1.5rem;
   box-shadow: 0 30px 50px -28px #06182a;
 }
 
@@ -56,6 +60,14 @@ iframe {
 
 @media (max-width: 52rem), (pointer: coarse) {
   iframe {
+    display: none;
+  }
+
+  .game {
+    gap: 0;
+  }
+
+  .more-room {
     display: none;
   }
 
