@@ -26,6 +26,7 @@ const WIN_PERCENT = 0.75;
 const boardTurned = matchMedia("(max-width: 760px) and (orientation: portrait) and (pointer: coarse)");
 
 let grid = [];
+let staticDirty = true; // set when walls change so the cached board is repainted
 
 let gameState = {
     lives: 4,

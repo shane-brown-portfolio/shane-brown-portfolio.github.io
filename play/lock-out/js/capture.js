@@ -56,6 +56,7 @@ function finalizeFill() {
         gameState.score += cellsFilled;
         document.getElementById("scoreDisplay").textContent = gameState.score;
         trailCells = [];
+        staticDirty = true;
         return;
     }
 
@@ -96,6 +97,7 @@ function finalizeFill() {
     gameState.score += cellsFilled;
     document.getElementById("scoreDisplay").textContent = gameState.score;
     trailCells = [];
+    staticDirty = true;
 }
 
 /*

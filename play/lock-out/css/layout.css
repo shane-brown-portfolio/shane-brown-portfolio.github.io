@@ -7,7 +7,6 @@ body {
         url('../reference/win98/version.png') right bottom 31px no-repeat,
         url('../reference/win98/icons.png') left top no-repeat,
         #008776;
-    background-attachment: fixed;
     margin: 0;
     display: flex;
     justify-content: center;
@@ -163,5 +162,27 @@ canvas {
         height: 100cqw;
         margin: 0;
         transform: translate(-50%, -50%) rotate(90deg);
+    }
+}
+
+/* Touch screens: the whole page is the swipe area, so nothing scrolls or pulls to refresh. */
+@media (pointer: coarse) {
+    /* The body is pinned below, so the page needs its own height for the desktop background to reach the bottom */
+    html {
+        height: 100%;
+    }
+
+    html,
+    body {
+        overflow: hidden;
+        overscroll-behavior: none;
+        touch-action: none;
+    }
+
+    /* Pinned to the screen so iOS Safari can't rubber-band the page either */
+    body {
+        position: fixed;
+        inset: 0;
+        height: auto;
     }
 }

@@ -173,6 +173,7 @@ function initGrid() {
             grid[y][GRID_COLS - 1 - i] = 2;
         }
     }
+    staticDirty = true;
 }
 
 /*
@@ -180,7 +181,7 @@ function initGrid() {
     - Renders the canvas pixels each frame based on state.
 */
 
-function drawGrid() {
+function drawGrid(ctx) {
     ctx.strokeStyle = "rgba(0, 0, 0, 0.25)"; // Light, transparent grid lines
     for (let x = 0; x <= GRID_COLS; x++) {
         ctx.beginPath();
@@ -196,54 +197,97 @@ function drawGrid() {
     }
 }
 
-function draw() {
-    if (!ctx) return;
+// Walls and grid lines only change when a region is captured, so they are
+// painted once onto a hidden canvas and copied each frame.
+let staticLayer = null;
 
-    ctx.fillStyle = "#fff";
-    ctx.fillRect(0, 0, W, H);
-    drawGrid();
+function rebuildStaticLayer() {
+    if (!staticLayer) {
+        staticLayer = document.createElement("canvas");
+        staticLayer.width = W;
+        staticLayer.height = H;
+    }
+    const c = staticLayer.getContext("2d");
+
+    c.fillStyle = "#fff";
+    c.fillRect(0, 0, W, H);
+    drawGrid(c);
 
     for (let y = 0; y < GRID_ROWS; y++) {
         for (let x = 0; x < GRID_COLS; x++) {
-            if (grid[y][x] === 2) {
-                ctx.fillStyle = "#111";
-                ctx.fillRect(x * CELL, y * CELL, CELL, CELL);
-                ctx.strokeStyle = "#777";
-                ctx.strokeRect(x * CELL, y * CELL, CELL, CELL);
+            if (grid[y][x] === 1 || grid[y][x] === 2) {
+                c.fillStyle = "#111";
+                c.fillRect(x * CELL, y * CELL, CELL, CELL);
+                c.strokeStyle = "#777";
+                c.strokeRect(x * CELL, y * CELL, CELL, CELL);
             }
-            if (grid[y][x] === 1) {
-                ctx.fillStyle = "#111";
+        }
+    }
+    staticDirty = false;
+}
+
+// Marbles are shaded once per size and colour, then stamped each frame.
+const marbleSprites = {};
+
+function marbleSprite(r, light, dark) {
+    const key = r + light + dark;
+    if (!marbleSprites[key]) {
+        const c = document.createElement("canvas");
+        c.width = c.height = Math.ceil(r * 2);
+        const k = c.getContext("2d");
+        const grad = k.createRadialGradient(r - r / 3, r - r / 3, r / 10, r, r, r);
+        grad.addColorStop(0, light);
+        grad.addColorStop(1, dark);
+        k.fillStyle = grad;
+        k.beginPath();
+        k.arc(r, r, r, 0, Math.PI * 2);
+        k.fill();
+        marbleSprites[key] = c;
+    }
+    return marbleSprites[key];
+}
+
+// How far we are between the last update and the next one (0 to 1), so marbles
+// glide smoothly even when updates and screen refreshes don't line up.
+let renderAlpha = 1;
+
+function renderPos(m) {
+    // A big jump means the marble was reset or moved, so don't glide across the board
+    if (m.px === undefined || Math.hypot(m.x - m.px, m.y - m.py) > 10)
+        return { x: m.x, y: m.y };
+    return {
+        x: m.px + (m.x - m.px) * renderAlpha,
+        y: m.py + (m.y - m.py) * renderAlpha
+    };
+}
+
+function drawMarble(m, light, dark) {
+    const r = m.r || m.radius;
+    const p = renderPos(m);
+    ctx.drawImage(marbleSprite(r, light, dark), p.x - r, p.y - r);
+}
+
+let lastPercentText = "";
+
+function draw() {
+    if (!ctx) return;
+
+    if (staticDirty) rebuildStaticLayer();
+    ctx.drawImage(staticLayer, 0, 0);
+
+    // Trail cells change as the player moves
+    ctx.fillStyle = "#0849fc";
+    for (let y = 0; y < GRID_ROWS; y++) {
+        for (let x = 0; x < GRID_COLS; x++) {
+            if (grid[y][x] === 3)
                 ctx.fillRect(x * CELL, y * CELL, CELL, CELL);
-                ctx.strokeStyle = "#777";
-                ctx.strokeRect(x * CELL, y * CELL, CELL, CELL);
-            }
-            if (grid[y][x] === 3) {
-                ctx.fillStyle = "#0849fc";
-                ctx.fillRect(x * CELL, y * CELL, CELL, CELL);
-            }
         }
     }
 
     if (gameState.playing || gameState.gameOver) {
-        enemies.forEach(e => {
-            let grad = ctx.createRadialGradient(e.x - e.r / 3, e.y - e.r / 3, e.r / 10, e.x, e.y, e.r);
-            grad.addColorStop(0, "#ff8888");
-            grad.addColorStop(1, "#aa0000");
-            ctx.fillStyle = grad;
-            ctx.beginPath();
-            ctx.arc(e.x, e.y, e.r, 0, Math.PI * 2);
-            ctx.fill();
-        });
-
-        if (borderMarble) {
-            let grad = ctx.createRadialGradient(borderMarble.x - borderMarble.r / 3, borderMarble.y - borderMarble.r / 3, borderMarble.r / 10, borderMarble.x, borderMarble.y, borderMarble.r);
-            grad.addColorStop(0, "#ffffff");
-            grad.addColorStop(1, "#666666");
-            ctx.fillStyle = grad;
-            ctx.beginPath();
-            ctx.arc(borderMarble.x, borderMarble.y, borderMarble.r, 0, Math.PI * 2);
-            ctx.fill();
-        }
+        enemies.forEach(e => drawMarble(e, "#ff8888", "#aa0000"));
+        if (borderMarble)
+            drawMarble(borderMarble, "#ffffff", "#666666");
     }
 
     // Determine when to draw the blue capture box
@@ -274,21 +318,20 @@ function draw() {
     // Draw the blue capture box
     if (drawBox) {
         ctx.fillStyle = "#0849fc";
-        ctx.fillRect(player.x - (CELL / 2), player.y - (CELL / 2), CELL, CELL);
+        const p = renderPos(player);
+        ctx.fillRect(p.x - (CELL / 2), p.y - (CELL / 2), CELL, CELL);
     }
 
-    let pGrad = ctx.createRadialGradient(player.x - player.radius / 3, player.y - player.radius / 3, player.radius / 10, player.x, player.y, player.radius);
-    pGrad.addColorStop(0, "#88ccff");
-    pGrad.addColorStop(1, "#0055aa");
-    ctx.fillStyle = pGrad;
-    ctx.beginPath();
-    ctx.arc(player.x, player.y, player.radius, 0, Math.PI * 2);
-    ctx.fill();
+    drawMarble(player, "#88ccff", "#0055aa");
 
     // Update HUD and check win condition
     if (gameState.playing) {
         let pct = getFillPercent();
-        document.getElementById("percentDisplay").textContent = (pct * 100).toFixed(1) + "%";
+        const text = (pct * 100).toFixed(1) + "%";
+        if (text !== lastPercentText) {
+            document.getElementById("percentDisplay").textContent = text;
+            lastPercentText = text;
+        }
 
         if (pct >= WIN_PERCENT && !levelCompleteShown) {
             levelCompleteShown = true;
@@ -307,7 +350,8 @@ function draw() {
 
 // Movement is per update, so updates run at a fixed rate no matter how fast
 // the display refreshes. Raise UPDATES_PER_SECOND to speed the game up.
-const UPDATES_PER_SECOND = 80;
+// Phones run slower than desktop
+const UPDATES_PER_SECOND = matchMedia("(pointer: coarse)").matches ? 60 : 80;
 const STEP_MS = 1000 / UPDATES_PER_SECOND;
 let lastFrame = null;
 let pending = 0;
@@ -317,8 +361,12 @@ function gameLoop(now) {
     pending += Math.min(now - lastFrame, 250); // cap so a background tab doesn't fast-forward
     lastFrame = now;
 
+    const running = gameState.playing && !gameState.paused;
     while (pending >= STEP_MS) {
-        if (gameState.playing && !gameState.paused) {
+        if (running) {
+            [player, borderMarble, ...enemies].forEach(m => {
+                if (m) { m.px = m.x; m.py = m.y; }
+            });
             movePlayer();
             moveEnemies();
             moveBorderMarble();
@@ -326,6 +374,7 @@ function gameLoop(now) {
         pending -= STEP_MS;
     }
 
+    renderAlpha = running ? pending / STEP_MS : 1;
     draw();
     requestAnimationFrame(gameLoop);
 }
