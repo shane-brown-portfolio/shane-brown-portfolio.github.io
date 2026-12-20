@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <title>Run Assistant | Shane Brown</title>
+  <meta name="description" content="An AI route-planning assistant for runners, built with an MCP server and LangGraph.">
+  <link rel="stylesheet" href="../../css/base.css">
+  <link rel="stylesheet" href="../../css/navbar.css">
+  <link rel="stylesheet" href="../../css/footer.css">
+  <link rel="stylesheet" href="../../css/buttons.css">
+  <link rel="stylesheet" href="../../css/projects.css">
+  <link rel="stylesheet" href="../../css/project.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+  <a href="../../" class="name">Shane Brown</a>
+  <nav aria-label="Main">
+    <a href="../../projects/">Projects</a>
+  </nav>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+<div class="wrap head one">
+  <h1>Run Assistant</h1>
+  <p class="lede">Ask for a loop, an out-and-back or a route between two places. Get directions, the distance and how long it will take at your pace.</p>
+  <p class="links"><a target="_blank" rel="noopener" class="button" href="https://github.com/shane-brown-portfolio/RunAssistantMCP"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>View code on GitHub</a></p>
+  <dl class="meta">
+    <div>
+      <dt>Built with</dt>
+      <dd>Python, FastMCP, LangChain, LangGraph, Chainlit, Google Maps API, Docker, Google Cloud Run</dd>
+    </div>
+    <div>
+      <dt>Type</dt>
+      <dd>AI chat assistant</dd>
+    </div>
+  </dl>
+</div>
+<section class="showcase">
+  <div class="wrap">
+    <h2>See it in action</h2>
+    <div class="viewer">
+      <input type="radio" name="shot" id="shot-loop" checked>
+      <input type="radio" name="shot" id="shot-out">
+      <input type="radio" name="shot" id="shot-place">
+      <input type="radio" name="shot" id="shot-weather">
+      <div class="tabs">
+        <label for="shot-loop"><strong>Loop with a map link</strong><span>Ask for a 1 mile loop from Portland International Airport and get directions plus a Google Maps link to open the route.</span></label>
+        <label for="shot-out"><strong>Out-and-back</strong><span>Ask for a 3 mile route from Lincoln High School and get turn-by-turn directions.</span></label>
+        <label for="shot-place"><strong>Place to place</strong><span>Ask for a route from Portland State to the Moda Center, with the run time at an 8 minute mile pace.</span></label>
+        <label for="shot-weather"><strong>Weather</strong><span>Ask about the weather on its own, for any city.</span></label>
+      </div>
+      <div class="panels">
+        <figure class="p-loop"><input type="checkbox" class="zoom" id="z-loop"><label for="z-loop"><img src="../../img/run-assistant/loop.jpg" width="1400" height="1331" alt="Chat asking for a 1 mile loop from Portland International Airport and getting directions, the weather and a Google Maps link" loading="lazy"></label><label class="lightbox" for="z-loop"><img src="../../img/run-assistant/loop.jpg" alt="Chat asking for a 1 mile loop from Portland International Airport and getting directions, the weather and a Google Maps link" loading="lazy"></label></figure>
+        <figure class="p-out"><input type="checkbox" class="zoom" id="z-out"><label for="z-out"><img src="../../img/run-assistant/out.jpg" width="1157" height="1200" alt="Chat asking for a 3 mile route from Lincoln High School and getting turn-by-turn directions" loading="lazy"></label><label class="lightbox" for="z-out"><img src="../../img/run-assistant/out.jpg" alt="Chat asking for a 3 mile route from Lincoln High School and getting turn-by-turn directions" loading="lazy"></label></figure>
+        <figure class="p-place"><input type="checkbox" class="zoom" id="z-place"><label for="z-place"><img src="../../img/run-assistant/place.jpg" width="1165" height="1200" alt="Chat asking for a route from Portland State to the Moda Center with an 8 minute mile pace" loading="lazy"></label><label class="lightbox" for="z-place"><img src="../../img/run-assistant/place.jpg" alt="Chat asking for a route from Portland State to the Moda Center with an 8 minute mile pace" loading="lazy"></label></figure>
+        <figure class="p-weather"><input type="checkbox" class="zoom" id="z-weather"><label for="z-weather"><img src="../../img/run-assistant/weather.jpg" width="1189" height="1200" alt="Chat answering a weather question for San Diego" loading="lazy"></label><label class="lightbox" for="z-weather"><img src="../../img/run-assistant/weather.jpg" alt="Chat answering a weather question for San Diego" loading="lazy"></label></figure>
+        <p class="note">Select a screenshot to enlarge it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="wrap how">
+  <h2>How it works</h2>
+  <div>
+    <div class="point">
+      <h3>An agent that picks its tools</h3>
+      <p>A Gemini model runs as a ReAct-style agent in LangGraph. It decides when to call the tools in a custom MCP server I wrote: one that generates routes, one that gets the weather and one that estimates run time from your pace.</p>
+    </div>
+    <div class="point">
+      <h3>Loops from geometry</h3>
+      <p>Maps services only give you routes between points, so loops need geometry. I pick waypoints around the start using the inverse Haversine formula, route through them, and then scale the loop up or down until the real walking distance is within a tenth of a mile of what you asked for.</p>
+    </div>
+    <div class="point">
+      <h3>Chat and deployment</h3>
+      <p>The chat window is Chainlit, and the server and client are packaged with Docker and deployed on Google Cloud Run.</p>
+    </div>
+  </div>
+</section>
+<div class="wrap back"><a href="../">Back to all projects</a></div>
+</main>
+<footer class="court" id="contact">
+  <div class="wrap">
+    <div class="columns">
+      <div>
+      <h2>Let's get in touch</h2>
+      <p>Have a question or an opportunity?<br>I'd love to hear from you.</p>
+      <ul class="social">
+        <li>
+          <a target="_blank" rel="noopener" href="https://www.linkedin.com/in/shane-brown-" aria-label="LinkedIn" title="LinkedIn">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z"/></svg>
+          </a>
+        </li>
+        <li>
+          <a target="_blank" rel="noopener" href="https://github.com/shane-brown-portfolio" aria-label="GitHub" title="GitHub">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+          </a>
+        </li>
+      </ul>
+      </div>
+      <nav aria-labelledby="footer-pages">
+        <h3 id="footer-pages">Pages</h3>
+        <ul>
+          <li><a href="../../">Home</a></li>
+          <li><a href="../../projects/">Projects</a></li>
+        </ul>
+      </nav>
+      <nav aria-labelledby="footer-projects">
+        <h3 id="footer-projects">Projects</h3>
+        <ul>
+          <li><a href="../../projects/club-homeschool/">CLUB Homeschool</a></li>
+          <li><a href="../../projects/lock-out/">Lock Out</a></li>
+          <li><a href="../../projects/run-assistant/">Run Assistant</a></li>
+          <li><a href="../../projects/game-map-trackers/">Game Map Trackers</a></li>
+          <li><a href="../../projects/sound-experiments/">Sound Experiments</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="bottom">
+      <p>&copy; 2026 Shane Brown</p>
+      <p>Portland, Oregon</p>
+      <a href="#">Back to top</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

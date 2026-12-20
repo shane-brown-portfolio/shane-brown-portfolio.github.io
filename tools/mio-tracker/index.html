@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MIO: Memories in Orbit Tracker</title>
+  <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/header.css">
+  <link rel="stylesheet" href="styles/progress-bar.css">
+  <link rel="stylesheet" href="styles/sidebar.css">
+  <link rel="stylesheet" href="styles/map.css">
+  <link rel="stylesheet" href="styles/pins.css">
+  <link rel="stylesheet" href="styles/popup.css">
+</head>
+
+<body>
+  <header>
+    <h1>MIO: Memories in Orbit Tracker</h1>
+    <div class="progress-wrap">
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      <div class="progress-label" id="progressLabel">0 / 0</div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside id="sidebar">
+      <div class="sidebar-inner">
+        <div class="side-section">
+          <h2>Display</h2>
+          <label class="toggle-row">
+            <span>Show collected pins</span>
+            <span class="switch">
+              <input type="checkbox" id="showCollected">
+              <span class="track"><span class="knob"></span></span>
+            </span>
+          </label>
+          <div class="global-actions">
+            <button type="button" id="showAllTypes">Show all pins</button>
+            <button type="button" id="hideAllTypes">Hide all pins</button>
+          </div>
+        </div>
+        <div class="side-section">
+          <h2>Item Types</h2>
+          <div id="categoryList"></div>
+        </div>
+        <div class="side-section">
+          <button type="button" id="exportData" class="export-btn">Export Data</button>
+          <button type="button" id="resetProgress" class="reset-btn">Reset all progress</button>
+        </div>
+      </div>
+    </aside>
+    <button type="button" id="sidebarToggle" class="sidebar-toggle" title="Toggle sidebar">&#9664;</button>
+
+    <main>
+      <div class="map-loading" id="mapLoading"></div>
+      <div class="viewport" id="viewport">
+        <div class="world" id="world">
+          <img class="basemap" id="basemap" alt="Mio: Memories in Orbit Map" draggable="false">
+        </div>
+      </div>
+      <div class="edit-controls">
+        <button type="button" id="editModeBtn">Edit Mode</button>
+      </div>
+      <div class="zoom-controls">
+        <button id="zoomIn" title="Zoom in">+</button>
+        <button id="zoomOut" title="Zoom out">&minus;</button>
+        <button id="zoomReset" title="Reset view">&#8634;</button>
+      </div>
+      <div class="popup" id="popup">
+        <button class="popup-close" id="popupClose" title="Close">&times;</button>
+        <div class="popup-type" id="popupType"></div>
+        <h3 id="popupTitle"></h3>
+        <div id="popupSubtitle"></div>
+        <div id="popupDesc"></div>
+
+        <div class="popup-edit">
+          <label class="field">
+            <span>Title</span>
+            <input type="text" id="editTitle">
+          </label>
+          <label class="field">
+            <span>Subtitle</span>
+            <input type="text" id="editSubtitle">
+          </label>
+          <label class="field">
+            <span>Description</span>
+            <textarea id="editDesc" rows="3" placeholder="Markdown supported: *italic*, blank line for a new paragraph, - for a list"></textarea>
+          </label>
+          <label class="field">
+            <span>Category</span>
+            <select id="editCategory"></select>
+          </label>
+          <label class="field" id="itemTypeField">
+            <span>Item Type</span>
+            <select id="editItemType"></select>
+          </label>
+          <div class="new-cat-fields" id="newFields" hidden>
+            <input type="text" id="newLabel" placeholder="Name">
+            <input type="color" id="newColor" value="#999999">
+          </div>
+          <div class="new-cat-fields" id="newTypeNameField" hidden>
+            <input type="text" id="newTypeLabel" placeholder="New item type name">
+          </div>
+          <div class="field-error" id="popupError" hidden></div>
+          <div class="popup-edit-actions">
+            <button type="button" id="popupSave">Save</button>
+            <button type="button" id="popupDelete">Delete</button>
+          </div>
+        </div>
+
+        <button class="popup-complete" id="popupComplete">Mark completed</button>
+      </div>
+    </main>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="scripts/vendor/marked.min.js"></script>
+  <script src="scripts/edits.js"></script>
+  <script src="scripts/pins.js"></script>
+  <script src="scripts/progress.js"></script>
+  <script src="scripts/sidebar.js"></script>
+  <script src="scripts/popup.js"></script>
+  <script src="scripts/viewport.js"></script>
+  <script src="scripts/editMode.js"></script>
+</body>
+
+</html>

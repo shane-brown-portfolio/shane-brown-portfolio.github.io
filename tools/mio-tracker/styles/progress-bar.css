@@ -1,0 +1,30 @@
+.progress-wrap {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.progress-track {
+  flex: 1;
+  height: 8px;
+  border-radius: 99px;
+  background: var(--mio-teal-pale);
+  border: 1px solid var(--mio-teal);
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--mio-teal-deep), var(--mio-gold));
+  transition: width .25s ease;
+}
+
+.progress-label {
+  font-size: 12px;
+  color: var(--mio-teal-deep);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}

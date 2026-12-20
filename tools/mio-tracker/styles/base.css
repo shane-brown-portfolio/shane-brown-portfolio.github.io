@@ -1,0 +1,25 @@
+:root {
+  --mio-teal-deep: #1f4d5c;
+  --mio-teal: #2f7186;
+  --mio-teal-pale: #dceef0;
+  --mio-gold: #c99a52;
+  --mio-coral: #d1543f;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.layout {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+  position: relative;
+}

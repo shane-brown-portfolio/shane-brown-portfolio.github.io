@@ -1,0 +1,48 @@
+.showcase {
+  --stage: linear-gradient(#0f4a5a, #0a3440);
+  --panel: 21rem;
+  --ratio: 920 / 1966;
+}
+
+.panels img {
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  filter: drop-shadow(0 30px 40px rgb(0 0 0 / .5));
+}
+
+.panels .note {
+  max-width: none;
+}
+
+.diagram {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 3rem;
+  align-items: start;
+}
+
+.diagram figure > label:not(.lightbox) {
+  display: block;
+}
+
+.diagram .lightbox img {
+  width: min(94vw, 134vh);
+  max-width: none;
+  border: 0;
+}
+
+.diagram img {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+@media (max-width: 52rem) {
+  .diagram {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+}

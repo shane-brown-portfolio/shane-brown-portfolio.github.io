@@ -1,0 +1,33 @@
+.facts {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.facts div {
+  display: grid;
+  grid-template-columns: 6rem 1fr;
+  gap: 1rem;
+  padding-block: .6rem;
+  border-top: 1px solid var(--line);
+}
+
+.facts dt {
+  color: var(--soft);
+}
+
+.facts dd {
+  margin: 0;
+}
+
+.facts a {
+  display: inline-block;
+  padding-block: .65rem;
+  margin-block: -.65rem;
+}
+
+@media (max-width: 34rem) {
+  .facts div {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}

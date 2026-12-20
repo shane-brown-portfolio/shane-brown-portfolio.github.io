@@ -1,0 +1,43 @@
+.panels {
+  display: grid;
+  align-content: center;
+  min-height: 37rem;
+}
+
+.panels .wave {
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.panels figcaption {
+  margin-top: .75rem;
+  color: #9aa8b5;
+}
+
+audio {
+  width: 100%;
+  margin-top: 1rem;
+  color-scheme: dark;
+}
+
+video {
+  display: block;
+  width: 100%;
+  border-radius: 10px;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: left bottom;
+  background: #000;
+}
+
+summary {
+  cursor: pointer;
+  margin-top: .5rem;
+  padding-block: .6rem;
+  min-height: 44px;
+  color: #9cc7f0;
+}
+
+.point .links {
+  margin: 1rem 0 0;
+}

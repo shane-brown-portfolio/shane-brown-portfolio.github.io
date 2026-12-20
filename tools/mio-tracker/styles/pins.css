@@ -1,0 +1,41 @@
+.pin {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: translate(-50%, -50%);
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: var(--pin-color, #999);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, .5);
+}
+
+.pin img {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+
+.pin:hover {
+  filter: brightness(1.15);
+}
+
+.pin.done {
+  opacity: .35;
+}
+
+.pin.hidden {
+  display: none;
+}
+
+.edit-active .pin {
+  cursor: move;
+}
